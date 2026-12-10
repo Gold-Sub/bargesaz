@@ -1,0 +1,554 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">
+<title>برگه‌ساز امتحان</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="سازندهٔ برگه امتحانی فارسی: سؤال چهارگزینه‌ای، درست/نادرست، جای خالی، تشریحی، جور کردنی و تصویری اضافه و ویرایش می‌کنید، سربرگ مدرسه و ظاهر برگه را شخصی‌سازی می‌کنید و پیش‌نمایش زندهٔ A4 می‌بینید. فایل چاپ، پاسخنامه و نسخه‌های A/B/C/D دانلود می‌شود. Exam paper maker, test generator, worksheet builder.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Markazi+Text:wght@400;500;600;700&family=Lalezar&family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap">
+<style id="appCss">
+:root{--bg:#e8ebf0;--panel:#fff;--panel2:#f3f5f8;--ink:#18202c;--mute:#667085;--line:#d4d9e2;--accent:#c4352a;--accentInk:#fff;--blue:#274b7a;--ok:#1f7a4d;--warn:#b7791f;--stage:#cdd3dc;--shadow:0 1px 2px rgba(16,24,40,.08),0 8px 24px rgba(16,24,40,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--panel:#1a202a;--panel2:#212836;--ink:#e8ecf2;--mute:#9aa6b8;--line:#2e3747;--accent:#ef6b5d;--accentInk:#1a0d0b;--blue:#8fb3e8;--ok:#52c28a;--warn:#e0b050;--stage:#0c0f14;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141b;--panel:#1a202a;--panel2:#212836;--ink:#e8ecf2;--mute:#9aa6b8;--line:#2e3747;--accent:#ef6b5d;--accentInk:#1a0d0b;--blue:#8fb3e8;--ok:#52c28a;--warn:#e0b050;--stage:#0c0f14;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 'Vazirmatn',system-ui,sans-serif;margin:0}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{height:100%;display:flex;flex-direction:column;gap:10px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:12px;flex:none;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Lalezar','Vazirmatn',sans-serif;font-size:26px;line-height:1;color:var(--ink)}
+.brand svg{color:var(--accent)}
+.tools{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vsw{display:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.vsw button{border:0;background:none;padding:5px 14px;border-radius:7px;cursor:pointer}
+#app[data-view=edit] .vsw [data-view=edit],#app[data-view=preview] .vsw [data-view=preview]{background:var(--ink);color:var(--bg)}
+main{display:grid;grid-template-columns:minmax(360px,480px) minmax(0,1fr);gap:12px;flex:1;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}
+.tabs button{flex:1;border:0;background:none;padding:11px 8px;cursor:pointer;color:var(--mute);font-weight:600;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs .bd{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:4px;border-radius:10px;background:var(--panel2);color:var(--mute);font-size:12px}
+.panes{flex:1;overflow:auto;padding:14px;min-height:0}
+.pane{display:none}.pane.on{display:block}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;min-width:0}
+.f>span{font-size:12.5px;color:var(--mute)}
+.f input[type=text],.f input[type=number],.f input[type=date],.f select,.f textarea,.pane input[type=text],.pane input[type=number],.pane select,.pane textarea{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.f textarea,.pane textarea{resize:vertical;line-height:1.7}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.btn:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=color]{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--panel)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2>*{min-width:0}
+.chk{display:flex;gap:8px;align-items:center;margin:0 0 8px;cursor:pointer}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+h3{font-size:14px;margin:0 0 8px;font-weight:700}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--panel2)}
+.note{color:var(--mute);font-size:12.5px;margin:0 0 10px}
+.hint{color:var(--mute);font-size:12px;margin:-4px 0 10px;direction:rtl}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accentInk);font-weight:700}
+.btn.sm{padding:3px 9px;font-size:12.5px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.armed{background:var(--warn);color:#111;border-color:var(--warn)}
+.ib{border:0;background:none;color:var(--mute);cursor:pointer;padding:4px;border-radius:6px;display:inline-flex}
+.ib:hover{background:var(--panel2);color:var(--ink)}
+.ib:disabled{opacity:.3}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 4px;cursor:pointer;font-size:12.5px}
+.seg button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.logoRow{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.logoRow img{width:54px;height:54px;object-fit:contain;border:1px dashed var(--line);border-radius:8px;background:#fff}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-bottom:12px}
+.addgrid button{display:flex;align-items:center;gap:6px;border:1px dashed var(--line);background:var(--panel);border-radius:8px;padding:7px 8px;cursor:pointer;font-size:12.5px;text-align:start}
+.addgrid button:hover{border-color:var(--accent);border-style:solid}
+.addgrid i{font-style:normal;width:20px;height:20px;border-radius:5px;background:var(--panel2);display:grid;place-items:center;font-size:12px;color:var(--accent);flex:none}
+#sumbar{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel2);margin-bottom:10px;font-size:13px;flex-wrap:wrap}
+#sumbar b{font-variant-numeric:tabular-nums}
+#sumbar .warn{color:var(--warn);font-weight:600}
+.qc{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel)}
+.qc.dov{outline:2px dashed var(--accent)}
+.qc.sec{background:var(--panel2)}
+.qh{display:flex;align-items:center;gap:6px;padding:6px 8px;cursor:pointer}
+.qh .hd{cursor:grab;color:var(--mute);display:inline-flex}
+.qh .nb{flex:none;min-width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700}
+.qh .tp{flex:none;font-size:11.5px;color:var(--accent);font-weight:600}
+.qh .sm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:13px}
+.pane .qh input.sc{width:56px;padding:3px 6px;text-align:center;flex:none}
+.qh .acts{display:flex;flex:none}
+.qb2{padding:4px 12px 12px;border-top:1px solid var(--line);padding-top:12px}
+.orow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.orow input[type=radio]{accent-color:var(--accent);flex:none}
+.thumb{max-width:100%;max-height:120px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;background:#fff}
+.ptool{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+.ptool .sp{margin-inline-start:auto}
+.ptool .stat{color:var(--mute);font-size:12.5px}
+#stage{flex:1;overflow:auto;background:var(--stage);min-height:0}
+#sheets{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 12px;width:max-content;min-width:100%}
+#mhost{position:fixed;left:-30000px;top:0;visibility:hidden;pointer-events:none}
+#toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;display:none;gap:12px;align-items:center;box-shadow:var(--shadow);z-index:50;max-width:90vw}
+#toast.on{display:flex}
+#toast button{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer}
+.saved{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.saved span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saved small{color:var(--mute)}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}.vsw{display:flex}#app[data-view=edit] #preview{display:none}#app[data-view=preview] #editor{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style id="paperCss">
+.page{width:var(--pw);height:calc(var(--ph) - .3mm);background:#fff;color:#111;position:relative;overflow:hidden;box-sizing:border-box;padding:var(--mg);font-family:var(--pf),'Vazirmatn','Noto Naskh Arabic',Tahoma,Arial,sans-serif;font-size:var(--pfs);line-height:var(--plh);flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:start}
+.page *{box-sizing:border-box}
+.page .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:96pt;font-weight:800;color:rgba(0,0,0,.055);transform:rotate(-30deg);pointer-events:none;white-space:nowrap;z-index:0}
+.page .frame{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:var(--fp)}
+.page .b-single{border:.35mm solid #111}.page .b-double{border:1.1mm double #111}.page .b-round{border:.4mm solid #111;border-radius:4mm}.page .b-thick{border:1mm solid #111}
+.page .body{flex:1 1 0;min-height:0;overflow:hidden;position:relative}
+.page .body.c2{column-count:2;column-gap:7mm;column-fill:auto;column-rule:.2mm solid #bbb}
+.page .ftr{flex:none;height:7mm;margin-top:2mm;border-top:.2mm solid #999;display:flex;justify-content:space-between;align-items:flex-end;font-size:.78em;color:#444}
+.page .ftr span{flex:1}.page .ftr .f2{text-align:center}.page .ftr .f3{text-align:end}
+.page .hdr{flex:none;margin-bottom:3mm}
+.page .inv{text-align:center;font-weight:700;font-size:1.05em;margin-bottom:1.5mm}
+.page .ht{width:100%;border-collapse:collapse;table-layout:fixed}
+.page .ht td{vertical-align:top;padding:0 1mm}
+.page .ht .side{width:33%;font-size:.9em;line-height:1.75}
+.page .ht .mid{width:34%;text-align:center}
+.page .ht .side.end{text-align:end}
+.page .sch{font-weight:700;font-size:1.08em}
+.page .ttl{font-weight:800;font-size:1.32em;margin:.5mm 0;line-height:1.5}
+.page .sub{font-size:.88em}
+.page .lb{color:#444}
+.page .logo{max-height:20mm;max-width:30mm;object-fit:contain;display:block;margin-bottom:1mm}
+.page .side.end .logo{margin-inline-start:auto}
+.page .stu{display:flex;gap:4mm;margin-top:2.5mm;padding-top:2.2mm;border-top:.3mm solid #111;align-items:flex-end;font-size:.92em}
+.page .sf{display:flex;flex:1;gap:1.5mm;align-items:flex-end;white-space:nowrap;min-width:0}
+.page .sf i{flex:1;border-bottom:.3mm dotted #111;height:1.1em;min-width:8mm}
+.page .scorebox{flex:none;width:36mm;border:.3mm solid #111;height:13mm;font-size:.8em;padding:.6mm 1.6mm;display:flex;flex-direction:column;justify-content:space-between;line-height:1.3}
+.page .instr{margin-top:2.5mm;border:.25mm solid #666;padding:1.5mm 2.6mm;font-size:.88em;border-radius:1mm;line-height:1.65}
+.page .band{background:var(--ac);color:var(--acf);padding:3mm 4mm;border-radius:2mm;display:flex;align-items:center;gap:4mm}
+.page .band .logo{background:#fff;padding:1mm;border-radius:1.2mm;margin:0}
+.page .band .bt{flex:1}
+.page .band .sch{font-size:.9em;opacity:.9}.page .band .ttl{font-size:1.4em;margin:0}
+.page .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin-top:2.5mm}
+.page .chip{border:.25mm solid #777;border-radius:1.5mm;padding:1mm 2mm;font-size:.85em;line-height:1.5}
+.page .chip small{display:block;color:#555;font-size:.85em}
+.page .minimal{text-align:center;border-bottom:.5mm solid #111;padding-bottom:2.5mm}
+.page .minimal .ttl{font-size:1.5em}
+.page .minimal .mline{font-size:.88em;color:#333}
+.page .gt{width:100%;border-collapse:collapse;font-size:.92em}
+.page .gt td{border:.3mm solid #111;padding:1mm 2mm}
+.page .gt .gh{text-align:center;font-weight:800;font-size:1.15em;background:#f1f1f1}
+.page .q{display:flex;gap:2.2mm;margin-bottom:var(--qg);break-inside:avoid;page-break-inside:avoid}
+.page .qn{flex:none;min-width:6mm;font-weight:700}
+.page .qb{flex:1;min-width:0}
+.page .qs{flex:none;align-self:flex-start;white-space:nowrap;font-size:.85em;border:.25mm solid #666;border-radius:1mm;padding:0 1.6mm;line-height:1.55;font-weight:600}
+.page .qs small{font-weight:400}
+.page .qt{overflow-wrap:anywhere}
+.page .opts{display:grid;grid-template-columns:repeat(var(--oc),minmax(0,1fr));gap:.8mm 4mm;margin-top:1.2mm}
+.page .opt{display:flex;gap:1.5mm;min-width:0}
+.page .ol{flex:none;font-weight:600}
+.page .opt.on{font-weight:700;color:#b42318}.page .opt.on .ol{text-decoration:underline}
+.page .tf{display:flex;gap:9mm;margin-top:1mm}
+.page .tfi{display:inline-flex;align-items:center;gap:1.6mm}
+.page .sq{width:3.8mm;height:3.8mm;border:.3mm solid #111;display:inline-block;text-align:center;line-height:3.3mm;font-size:.75em;font-style:normal;color:#b42318;font-weight:800}
+.page .bl{display:inline-block;min-width:24mm;border-bottom:.3mm solid #111;height:1.15em;vertical-align:-.2em;text-align:center;margin:0 1mm;line-height:1.1}
+.page .bl .k{color:#b42318;font-size:.9em}
+.page .al{border-bottom:.25mm dotted #555;height:7mm}
+.page .als{margin-top:1mm}
+.page .sp{margin-top:1.5mm}
+.page .sp.lines{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(7mm - .25mm),#888 calc(7mm - .25mm),#888 7mm)}
+.page .sp.grid{background-image:linear-gradient(#bbb .2mm,transparent .2mm),linear-gradient(90deg,#bbb .2mm,transparent .2mm);background-size:5mm 5mm;border:.2mm solid #bbb}
+.page .sp.dots{background-image:radial-gradient(#888 .25mm,transparent .3mm);background-size:5mm 5mm}
+.page .kb{margin-top:1.2mm;padding:1mm 2.2mm;border:.25mm dashed #b42318;color:#b42318;font-size:.92em;background:#fff5f4}
+.page .mt{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin-top:1.5mm}
+.page .mh{font-weight:700;font-size:.9em;border-bottom:.25mm solid #666;margin-bottom:1mm}
+.page .mi{display:flex;gap:1.5mm;padding:.5mm 0}
+.page .mn{flex:none;min-width:5mm}.page .mtx{flex:1;min-width:0}
+.page .mb{flex:none;min-width:9mm;text-align:center;white-space:nowrap}.page .mb em{font-style:normal;color:#b42318;font-weight:700}
+.page .qimg{margin-top:1.5mm;text-align:center}.page .qimg img{max-width:100%;max-height:90mm;object-fit:contain}
+.page .sec{display:flex;justify-content:space-between;gap:3mm;font-weight:700;margin:1mm 0 2.5mm;padding:1mm 2.6mm;background:#eee;border-inline-start:1.4mm solid var(--ac);break-after:avoid}
+.page .sec small{font-weight:400;margin-inline-start:2mm}
+.page .sec .st{font-weight:500;font-size:.85em;white-space:nowrap}
+.page .pt{font-weight:700;margin-bottom:1mm;break-after:avoid}
+.page .pas{border-inline-start:1mm solid #999;padding:.4mm 3mm;margin-bottom:var(--qg);break-inside:avoid;text-align:justify}
+.page .gl{text-align:center;font-weight:700;margin-top:4mm}
+.page .keyh{font-weight:800;font-size:1.25em;text-align:center;margin-bottom:3mm;border-bottom:.4mm solid #111;padding-bottom:1.5mm}
+.page .kr{display:flex;gap:2mm;padding:.8mm 0;border-bottom:.2mm solid #ccc;break-inside:avoid}
+.page .kr b{flex:none;min-width:8mm}.page .kr span{flex:1;min-width:0}.page .kr small{flex:none;color:#444}
+.page sup,.page sub{line-height:0}
+</style>
+<div id="app" data-view="edit">
+<header class="top">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4M9 18h6"/></svg><span>برگه‌ساز</span></div>
+<div class="vsw" role="tablist"><button data-view="edit">ویرایش</button><button data-view="preview">پیش‌نمایش</button></div>
+<div class="tools"><button class="btn" id="undoB" data-act="undo" aria-label="بازگردانی"></button><button class="btn" id="redoB" data-act="redo" aria-label="از نو"></button><button class="btn pri" data-act="exp" data-mode="student" id="topExp"></button></div>
+</header>
+<main>
+<section class="panel" id="editor">
+<nav class="tabs" role="tablist"><button data-tab="meta" class="on">مشخصات</button><button data-tab="q">سؤال‌ها<span class="bd" id="qBadge">0</span></button><button data-tab="style">ظاهر و چاپ</button><button data-tab="out">ذخیره و خروجی</button></nav>
+<div class="panes">
+<div class="pane on" id="pane-meta"></div>
+<div class="pane" id="pane-q"><div id="sumbar"></div><div class="addgrid" id="addgrid"></div><div id="qlist"></div></div>
+<div class="pane" id="pane-style"></div>
+<div class="pane" id="pane-out"></div>
+</div>
+</section>
+<section class="panel" id="preview">
+<div class="ptool"><button class="btn sm" data-act="zout" aria-label="کوچک‌نمایی">−</button><span class="stat" id="zv">100%</span><button class="btn sm" data-act="zin" aria-label="بزرگ‌نمایی">+</button><button class="btn sm" data-act="fit">متناسب با پنجره</button><span class="stat sp" id="pstat"></span></div>
+<div id="stage"><div id="sheets"></div></div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+'use strict';
+document.documentElement.lang='fa';document.documentElement.dir='rtl';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+/* ---------- icons ---------- */
+const IC={undo:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',redo:'m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3',up:'m6 15 6-6 6 6',down:'m6 9 6 6 6-6',copy:'M9 9h11v11H9zM5 15V5h10',trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',plus:'M12 5v14M5 12h14',drag:'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',dl:'M12 4v11m-5-4 5 5 5-5M5 20h14',x:'M6 6l12 12M18 6 6 18',chev:'m9 6 6 6-6 6'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+/* ---------- constants ---------- */
+const LB={fa:{inv:'به نام خدا',name:'نام و نام خانوادگی',sid:'شماره دانش‌آموزی',cls:'کلاس',date:'تاریخ آزمون',dur:'مدت آزمون',min:'دقیقه',total:'بارم کل',subject:'نام درس',grade:'پایه',teacher:'دبیر',term:'نوبت',year:'سال تحصیلی',scoreL:'نمره',sign:'امضای مصحح',instr:'توضیحات',tr:'درست',fl:'نادرست',colA:'ستون الف',colB:'ستون ب',page:'صفحه',of:'از',key:'پاسخنامه',pt:'نمره',ver:'نسخه',sec:'جمع بارم',ans:'پاسخ',sfx:'-'},
+en:{inv:'',name:'Full name',sid:'Student ID',cls:'Class',date:'Date',dur:'Duration',min:'min',total:'Total marks',subject:'Subject',grade:'Grade',teacher:'Teacher',term:'Term',year:'Academic year',scoreL:'Score',sign:'Examiner signature',instr:'Instructions',tr:'True',fl:'False',colA:'Column A',colB:'Column B',page:'Page',of:'of',key:'Answer key',pt:'marks',ver:'Version',sec:'Section total',ans:'Answer',sfx:'.'}};
+const OL={abjd:['الف','ب','ج','د','ه','و','ز','ح','ط','ی','ک','ل'],num:['1','2','3','4','5','6','7','8','9','10','11','12'],abcd:'ABCDEFGHIJKL'.split('')};
+const TYPES={mcq:['چندگزینه‌ای','◉'],tf:['درست / نادرست','✓'],blank:['جای خالی','▁'],short:['پاسخ کوتاه','≡'],essay:['تشریحی','✎'],match:['جور کردنی','⇄'],image:['تصویری','▣'],section:['عنوان بخش','§'],passage:['متن / درک مطلب','¶']};
+const SCORED=['mcq','tf','blank','short','essay','match','image'];
+const isScored=t=>SCORED.includes(t);
+const FONTS=[['Vazirmatn','وزیرمتن (مدرن)'],['Noto Naskh Arabic','نسخ (کلاسیک)'],['Noto Kufi Arabic','کوفی'],['Markazi Text','مرکزی (کتابی)'],['Inter','Inter (لاتین)'],['Source Serif 4','Source Serif (لاتین)']];
+const PAPER={A4:[210,297],A5:[148,210],Letter:[215.9,279.4]};
+/* ---------- jalali ---------- */
+function jal(d){try{const p=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d||new Date());const g=t=>+p.find(x=>x.type===t).value;return{y:g('year'),m:g('month'),d:g('day')}}catch(e){const n=d||new Date();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()}}}
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const j=jal();return j.y+'/'+pad(j.m)+'/'+pad(j.d)};
+const yearStr=()=>{const j=jal();return j.m>=7?j.y+'-'+(j.y+1):(j.y-1)+'-'+j.y};
+/* ---------- state ---------- */
+function newQ(type){const q={id:uid(),type,text:'',score:1};
+switch(type){case'mcq':q.opts=['','','',''];q.ans=0;q.optCols=2;break;
+case'tf':q.ans=true;q.score=.5;break;
+case'blank':q.answer='';break;
+case'short':q.lines=3;q.answer='';q.score=2;break;
+case'essay':q.space=40;q.spStyle='lines';q.answer='';q.score=3;break;
+case'match':q.pairs=[{a:'',b:''},{a:'',b:''},{a:'',b:''}];q.extra=[];q.score=3;break;
+case'image':q.img='';q.imgW=60;q.space=30;q.spStyle='lines';q.answer='';q.score=2;break;
+case'section':q.title='';q.desc='';q.score=0;break;
+case'passage':q.title='';q.score=0;break;}
+return q}
+function mk(type,o){return Object.assign(newQ(type),o)}
+function defaults(){return{v:1,
+meta:{school:'',title:'',subject:'',grade:'',cls:'',teacher:'',date:todayStr(),time:'60',term:'',year:yearStr(),total:'',invocation:'به نام خدا',logo:'',instructions:'',goodLuck:'موفق باشید',footer:'',version:''},
+style:{lang:'fa',template:'classic',logoSide:'end',font:'Vazirmatn',fs:11,lh:1.7,paper:'A4',land:false,mg:10,border:'single',cols:1,qg:3.5,numMode:'cont',optLabels:'abjd',tfStyle:'boxes',showScores:true,secTotals:true,stuName:true,stuId:true,stuClass:true,scoreBox:true,pageNum:true,goodLuck:true,wmOn:false,wm:'پیش‌نویس',digits:true,ac:'#1f2937',showKey:false,keySheet:false},
+questions:[]}}
+function sample(){const s=defaults();
+Object.assign(s.meta,{school:'دبیرستان نمونه دوره اول',title:'آزمون میان‌ترم علوم تجربی',subject:'علوم تجربی',grade:'هفتم',term:'نوبت اول',total:'20',instructions:'1) به سؤال‌ها با دقت پاسخ دهید.  2) استفاده از ماشین‌حساب مجاز نیست.  3) پاسخ تشریحی را در همین برگه بنویسید.'});
+s.questions=[
+mk('section',{title:'بخش اول: سؤال‌های چهارگزینه‌ای'}),
+mk('mcq',{text:'واحد اندازه‌گیری جرم در دستگاه SI کدام است؟',opts:['کیلوگرم','گرم','نیوتن','لیتر'],ans:0,score:1.5,optCols:4}),
+mk('mcq',{text:'کدام سیاره به «سیاره سرخ» معروف است؟',opts:['عطارد','مریخ','زهره','مشتری'],ans:1,score:1.5,optCols:4}),
+mk('mcq',{text:'آب خالص در فشار یک اتمسفر در چه دمایی می‌جوشد؟',opts:['50 درجه سلسیوس','80 درجه سلسیوس','100 درجه سلسیوس','120 درجه سلسیوس'],ans:2,score:1.5,optCols:2}),
+mk('section',{title:'بخش دوم: درست یا نادرست'}),
+mk('tf',{text:'صدا در خلأ منتقل می‌شود.',ans:false,score:1}),
+mk('tf',{text:'گیاهان در فرایند فتوسنتز گاز اکسیژن آزاد می‌کنند.',ans:true,score:1}),
+mk('section',{title:'بخش سوم: جای خالی و جور کردنی'}),
+mk('blank',{text:'مولکول آب از اتصال دو اتم ______ و یک اتم ______ ساخته شده است.',answer:'هیدروژن\nاکسیژن',score:2}),
+mk('match',{text:'هر اندام را به وظیفهٔ اصلی آن وصل کنید.',pairs:[{a:'قلب',b:'پمپ کردن خون'},{a:'ریه',b:'تبادل گازهای تنفسی'},{a:'کلیه',b:'تصفیهٔ خون و تولید ادرار'}],extra:['هضم غذا'],score:3}),
+mk('section',{title:'بخش چهارم: پاسخ کوتاه و تشریحی'}),
+mk('short',{text:'سه حالت ماده را نام ببرید.',lines:2,answer:'جامد، مایع، گاز',score:3}),
+mk('essay',{text:'تفاوت تغییر فیزیکی و تغییر شیمیایی را با ذکر یک مثال برای هر کدام توضیح دهید.',space:42,spStyle:'lines',answer:'در تغییر فیزیکی ماده جدیدی تشکیل نمی‌شود (مثل ذوب شدن یخ) ولی در تغییر شیمیایی ماده یا مواد جدید با ویژگی‌های متفاوت پدید می‌آید (مثل سوختن چوب).',score:5.5})];
+return s}
+let state=sample();
+{const raw=store.get('ef:cur');if(raw){try{state=migrate(JSON.parse(raw))}catch(e){}}}
+function migrate(o){const d=defaults();if(!o||!Array.isArray(o.questions))throw 0;const s={v:1,meta:Object.assign(d.meta,o.meta||{}),style:Object.assign(d.style,o.style||{}),questions:o.questions.filter(q=>q&&TYPES[q.type]).map(q=>Object.assign(newQ(q.type),q,{id:q.id||uid()}))};return s}
+const ui={tab:'meta',open:new Set(),ver:{n:2,qs:true,opts:true},saveName:'',fit:true,zoom:1,drag:null};
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');const l=ks.pop();const t=ks.reduce((a,k)=>a[k],o);t[l]=v};
+/* ---------- history ---------- */
+let hist=[],hi=-1,hT,sT;
+function snap(){const s=JSON.stringify(state);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>40)hist.shift();hi=hist.length-1;updUR()}
+function persist(){store.set('ef:cur',JSON.stringify(state))}
+function commit(){clearTimeout(hT);hT=setTimeout(()=>{snap();persist()},450);clearTimeout(sT);sT=setTimeout(renderPreview,140)}
+function commitNow(){clearTimeout(hT);snap();persist();clearTimeout(sT);renderPreview()}
+function updUR(){$('#undoB').disabled=hi<=0;$('#redoB').disabled=hi>=hist.length-1}
+function goHist(d){clearTimeout(hT);snap();const n=hi+d;if(n<0||n>=hist.length)return;hi=n;state=JSON.parse(hist[hi]);persist();refreshAll();updUR()}
+/* ---------- text helpers ---------- */
+let ST=state;
+const D=s=>ST.style.digits?String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(s);
+const sc=n=>{n=Math.round(n*100)/100;let s=String(n);if(ST.style.lang==='fa')s=s.replace('.','/');return D(s)};
+const fi=s=>D(esc(s)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\^(.+?)\^/g,'<sup>$1</sup>').replace(/~(.+?)~/g,'<sub>$1</sub>').replace(/\n/g,'<br>');
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+function matchOrder(q){const n=q.pairs.length+(q.extra||[]).length;const idx=[...Array(n).keys()];const r=rng(hash(q.id));for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}if(n>1&&idx.slice(0,q.pairs.length).every((v,i)=>v===i))idx.push(idx.shift());return idx}
+const totalOf=st=>st.questions.reduce((a,q)=>a+(isScored(q.type)?num(q.score):0),0);
+/* ---------- question html ---------- */
+function letters(){return ST.style.lang==='fa'?OL.abjd:OL.abcd}
+function qHTML(q,n){const S=ST.style,L=LB[S.lang],key=S.showKey;let b='';
+const kb=t=>key&&String(t||'').trim()?`<div class="kb">${L.ans}: ${fi(t)}</div>`:'';
+const sp=()=>`<div class="sp ${q.spStyle||'lines'}" style="height:${num(q.space)}mm"></div>`;
+switch(q.type){
+case'mcq':{const lab=OL[S.optLabels]||OL.abjd;const oc=S.cols===2?Math.min(q.optCols||2,2):(q.optCols||2);
+b=`<div class="qt">${fi(q.text)}</div><div class="opts" style="--oc:${oc}">`+q.opts.map((o,i)=>`<div class="opt${key&&q.ans===i?' on':''}"><span class="ol">${D(lab[i])})</span><span>${fi(o)}</span></div>`).join('')+'</div>';break}
+case'tf':{const a=!!q.ans;const bx=(on)=>`<i class="sq">${key&&on?'✓':''}</i>`;
+b=`<div class="qt">${fi(q.text)}</div><div class="tf"><span class="tfi">${bx(a)}${L.tr}</span><span class="tfi">${bx(!a)}${L.fl}</span></div>`;break}
+case'blank':{const ans=String(q.answer||'').split(/\n|\|/);let k=0;
+b=`<div class="qt">${fi(q.text).replace(/_{3,}/g,()=>`<span class="bl">${key?`<span class="k">${fi(ans[k++]||'')}</span>`:''}</span>`)}</div>`;break}
+case'short':{b=`<div class="qt">${fi(q.text)}</div>`+(key?kb(q.answer):`<div class="als">${'<div class="al"></div>'.repeat(Math.max(0,Math.round(num(q.lines))))}</div>`);break}
+case'essay':{b=`<div class="qt">${fi(q.text)}</div>`+sp()+kb(q.answer);break}
+case'image':{b=`<div class="qt">${fi(q.text)}</div>`+(q.img?`<div class="qimg"><img src="${q.img}" alt="" style="width:${num(q.imgW)||60}%"></div>`:'')+(num(q.space)>0?sp():'')+kb(q.answer);break}
+case'match':{const Bl=[...q.pairs.map(p=>p.b),...(q.extra||[])];const ord=matchOrder(q);const lt=letters();
+const pos=i=>ord.indexOf(i);
+b=`<div class="qt">${fi(q.text)}</div><div class="mt"><div><div class="mh">${L.colA}</div>`+q.pairs.map((p,i)=>`<div class="mi"><span class="mn">${D(i+1)}${L.sfx}</span><span class="mtx">${fi(p.a)}</span><span class="mb">(<em>${key?D(lt[pos(i)]):'&nbsp;&nbsp;&nbsp;'}</em>)</span></div>`).join('')+`</div><div><div class="mh">${L.colB}</div>`+ord.map((bi,p)=>`<div class="mi"><span class="mn">${D(lt[p])})</span><span class="mtx">${fi(Bl[bi])}</span></div>`).join('')+'</div></div>';break}}
+const score=S.showScores&&isScored(q.type)&&num(q.score)>0?`<div class="qs">${sc(q.score)} <small>${L.pt}</small></div>`:'';
+return `<div class="q"><div class="qn">${D(n)}${L.sfx}</div><div class="qb">${b}</div>${score}</div>`}
+function keyText(q){const L=LB[ST.style.lang],lab=OL[ST.style.optLabels]||OL.abjd;
+switch(q.type){case'mcq':return `${D(lab[q.ans]||'')}) ${fi(q.opts[q.ans]||'')}`;
+case'tf':return q.ans?L.tr:L.fl;
+case'blank':return String(q.answer||'').split(/\n|\|/).map(fi).join('، ');
+case'match':{const ord=matchOrder(q),lt=letters();return q.pairs.map((p,i)=>`${D(i+1)}←${D(lt[ord.indexOf(i)])}`).join('  ');}
+default:return fi(q.answer||'—')}}
+/* ---------- blocks ---------- */
+function toEl(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
+function makeBlocks(st){const S=st.style,L=LB[S.lang],out=[],qs=st.questions;let n=0;const nums=[];
+qs.forEach((q,i)=>{
+if(q.type==='section'){if(S.numMode==='sec')n=0;let tot=0;for(let j=i+1;j<qs.length&&qs[j].type!=='section';j++)if(isScored(qs[j].type))tot+=num(qs[j].score);
+out.push({el:toEl(`<div class="sec"><span>${fi(q.title)}${q.desc?`<small>${fi(q.desc)}</small>`:''}</span><span class="st">${S.secTotals&&S.showScores&&tot?`${L.sec}: ${sc(tot)}`:''}</span></div>`),keep:true});return}
+if(q.type==='passage'){if(q.title)out.push({el:toEl(`<div class="pt">${fi(q.title)}</div>`),keep:true});
+String(q.text||'').split(/\n\s*\n/).filter(x=>x.trim()).forEach(p=>out.push({el:toEl(`<div class="pas">${fi(p)}</div>`)}));return}
+n++;nums.push([q,n]);out.push({el:toEl(qHTML(q,n))})});
+if(S.goodLuck&&st.meta.goodLuck)out.push({el:toEl(`<div class="gl">${fi(st.meta.goodLuck)}</div>`)});
+if(S.keySheet){out.push({el:toEl(`<div class="keyh">${L.key}${st.meta.title?' — '+fi(st.meta.title):''}${st.meta.version?' — '+L.ver+' '+esc(st.meta.version):''}</div>`),brk:true,keep:true});
+nums.forEach(([q,k])=>out.push({el:toEl(`<div class="kr"><b>${D(k)}${L.sfx}</b><span>${keyText(q)}</span>${isScored(q.type)&&num(q.score)?`<small>${sc(q.score)}</small>`:''}</div>`)}))}
+return out}
+/* ---------- header ---------- */
+function headerHTML(st){const M=st.meta,S=st.style,L=LB[S.lang];
+const tot=M.total!==''&&M.total!=null?M.total:sc(totalOf(st));
+const logo=M.logo?`<img class="logo" src="${M.logo}" alt="">`:'';
+const v=x=>`<b>${D(esc(x))}</b>`;
+const ln=(l,x)=>x===''||x==null?'':`<div><span class="lb">${l}:</span> ${v(x)}</div>`;
+const termYear=[M.term,M.year].filter(Boolean).join(' - ');
+const dur=M.time?`${M.time} ${L.min}`:'';
+const inv=M.invocation?`<div class="inv">${fi(M.invocation)}</div>`:'';
+const ver=M.version?`<div><span class="lb">${L.ver}:</span> <b>${esc(M.version)}</b></div>`:'';
+let h='';
+const stu=()=>{if(!(S.stuName||S.stuId||S.stuClass||S.scoreBox))return'';const f=(on,l,val)=>on?`<div class="sf"><span>${l}:</span>${val?`<b>${D(esc(val))}</b>`:'<i></i>'}</div>`:'';
+return `<div class="stu">${f(S.stuName,L.name)}${f(S.stuId,L.sid)}${f(S.stuClass,L.cls,M.cls)}${S.scoreBox?`<div class="scorebox"><span>${L.scoreL}:</span><span>${L.sign}:</span></div>`:''}</div>`};
+const instr=M.instructions?`<div class="instr"><b>${L.instr}:</b> ${fi(M.instructions)}</div>`:'';
+if(S.template==='classic'){
+const startL=ln(L.subject,M.subject)+ln(L.grade,M.grade)+ln(L.teacher,M.teacher);
+const endL=ln(L.date,M.date)+ln(L.dur,dur)+ln(L.total,tot)+ver;
+h=`${inv}<table class="ht"><tr><td class="side">${S.logoSide==='start'?logo:''}${startL}</td><td class="mid">${M.school?`<div class="sch">${fi(M.school)}</div>`:''}<div class="ttl">${fi(M.title)}</div>${termYear?`<div class="sub">${D(esc(termYear))}</div>`:''}</td><td class="side end">${S.logoSide==='end'?logo:''}${endL}</td></tr></table>${stu()}${instr}`}
+else if(S.template==='modern'){
+const chip=(l,x)=>x===''||x==null?'':`<div class="chip"><small>${l}</small><b>${D(esc(x))}</b></div>`;
+h=`${inv}<div class="band">${S.logoSide==='start'?logo:''}<div class="bt"><div class="sch">${fi(M.school)}</div><div class="ttl">${fi(M.title)}</div></div>${S.logoSide==='end'?logo:''}</div><div class="chips">${chip(L.subject,M.subject)}${chip(L.grade,M.grade)}${chip(L.teacher,M.teacher)}${chip(L.term,termYear)}${chip(L.date,M.date)}${chip(L.dur,dur)}${chip(L.total,tot)}${M.version?chip(L.ver,M.version):''}</div>${stu()}${instr}`}
+else if(S.template==='minimal'){
+const ml=[M.school,M.subject,M.grade,termYear,M.date,dur,M.teacher,M.version?L.ver+' '+M.version:'',L.total+': '+tot].filter(Boolean).map(x=>D(esc(x))).join(' &nbsp;·&nbsp; ');
+h=`<div class="minimal">${inv}<div class="ttl">${fi(M.title)}</div><div class="mline">${ml}</div></div>${stu()}${instr}`}
+else{
+const cells=[[L.subject,M.subject],[L.grade,M.grade],[L.teacher,M.teacher],[L.term,termYear],[L.date,M.date],[L.dur,dur],[L.total,tot],[L.ver,M.version]].filter(c=>c[1]!==''&&c[1]!=null);
+let rows='';for(let i=0;i<cells.length;i+=3){const r=cells.slice(i,i+3);rows+='<tr>'+r.map(c=>`<td><span class="lb">${c[0]}:</span> ${v(c[1])}</td>`).join('')+'</tr>'.replace('</tr>',r.length<3?`<td colspan="${3-r.length}"></td></tr>`:'</tr>')}
+h=`${inv}<table class="gt"><tr><td class="gh" colspan="3">${M.school?fi(M.school)+' — ':''}${fi(M.title)}</td></tr>${rows}</table>${stu()}${instr}`}
+return `<div class="hdr">${h}</div>`}
+/* ---------- pages ---------- */
+function lum(hex){const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return 0;const n=parseInt(m[1],16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255}
+function pageVars(st){const S=st.style;let[w,h]=PAPER[S.paper]||PAPER.A4;if(S.land)[w,h]=[h,w];
+return `--pw:${w}mm;--ph:${h}mm;--mg:${S.mg}mm;--pf:'${S.font}';--pfs:${S.fs}pt;--plh:${S.lh};--qg:${S.qg}mm;--ac:${S.ac};--acf:${lum(S.ac)>.6?'#111':'#fff'};--fp:${S.border==='none'?'0':'4mm'}`}
+function buildPages(st){ST=st;const S=st.style,L=LB[S.lang];
+const host=document.createElement('div');host.id='mhost';document.body.appendChild(host);
+const pages=[];let cur;
+const np=first=>{const el=document.createElement('div');el.className='page';el.setAttribute('style',pageVars(st));el.dir=S.lang==='fa'?'rtl':'ltr';
+el.innerHTML=`${S.wmOn&&S.wm?`<div class="wm">${esc(S.wm)}</div>`:''}<div class="frame b-${S.border}">${first?headerHTML(st):''}<div class="body${S.cols===2?' c2':''}"></div><div class="ftr"><span class="f1">${fi(st.meta.footer)}</span><span class="f2"></span><span class="f3">${st.meta.version?L.ver+' '+esc(st.meta.version):''}</span></div></div>`;
+el.body=$('.body',el);host.appendChild(el);pages.push(el);cur=el;return el};
+const over=b=>S.cols===2?b.scrollWidth>b.clientWidth+1:b.scrollHeight>b.clientHeight+1;
+np(true);
+for(const b of makeBlocks(st)){
+if(b.brk&&cur.body.children.length)np(false);
+if(b.keep)b.el.dataset.keep='1';
+cur.body.appendChild(b.el);
+if(over(cur.body)&&cur.body.children.length>1){const mv=[b.el];let p=b.el.previousElementSibling;while(p&&p.dataset.keep==='1'){mv.unshift(p);p=p.previousElementSibling}
+if(mv.length<cur.body.children.length){mv.forEach(x=>x.remove());np(false);mv.forEach(x=>cur.body.appendChild(x))}}}
+pages.forEach((p,i)=>{const f2=$('.f2',p);f2.textContent=S.pageNum?`${L.page} ${D(i+1)} ${L.of} ${D(pages.length)}`:''});
+pages.forEach(p=>{delete p.body;p.remove()});host.remove();ST=state;return pages}
+function renderPreview(){const pages=buildPages(state);$('#sheets').replaceChildren(...pages);
+$('#pstat').textContent=`${LB.fa.page==='صفحه'?'':''}${pages.length.toLocaleString('fa-IR')} صفحه · ${PAPER[state.style.paper]?state.style.paper:'A4'}`;updateSum();if(ui.fit)fit()}
+/* ---------- zoom ---------- */
+function setZoom(z){ui.zoom=Math.max(.3,Math.min(1.6,z));$('#sheets').style.zoom=ui.zoom;$('#zv').textContent=Math.round(ui.zoom*100).toLocaleString('fa-IR')+'٪'}
+function fit(){ui.fit=true;const S=state.style;let w=(PAPER[S.paper]||PAPER.A4)[S.land?1:0];const px=w*96/25.4;const avail=$('#stage').clientWidth-24;if(avail>0)setZoom(Math.floor(Math.min(1.3,avail/px)*20)/20||.5)}
+/* ---------- sum bar ---------- */
+function numbers(){let n=0;const out={};state.questions.forEach(q=>{if(q.type==='section'){if(state.style.numMode==='sec')n=0;return}if(q.type==='passage')return;out[q.id]=++n});return out}
+function updateSum(){const t=totalOf(state),man=state.meta.total!==''?parseFloat(state.meta.total):null;const cnt=state.questions.filter(q=>isScored(q.type)).length;
+const f=x=>(Math.round(x*100)/100).toLocaleString('fa-IR',{maximumFractionDigits:2});
+$('#sumbar').innerHTML=`<span>${cnt.toLocaleString('fa-IR')} سؤال</span><span>جمع بارم: <b>${f(t)}</b></span>${man!=null&&isFinite(man)&&Math.abs(man-t)>.001?`<span class="warn">بارم کل در سربرگ (${f(man)}) با جمع سؤال‌ها برابر نیست</span>`:''}`;
+$('#qBadge').textContent=cnt.toLocaleString('fa-IR')}
+/* ---------- editor: forms ---------- */
+const F={t:(l,k,o={})=>`<label class="f"><span>${l}</span><input data-k="${k}" type="${o.type||'text'}" ${o.ph?`placeholder="${o.ph}"`:''}></label>`,
+a:(l,k,r=3,ph='')=>`<label class="f"><span>${l}</span><textarea data-k="${k}" rows="${r}" placeholder="${ph}"></textarea></label>`,
+s:(l,k,o,n)=>`<label class="f"><span>${l}</span><select data-k="${k}" ${n?'data-n="1"':''}>${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`,
+c:(l,k)=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${l}</span></label>`,
+r:(l,k,mn,mx,st,u)=>`<label class="f"><span>${l}: <b data-rv="${k}" data-u="${u||''}"></b></span><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}"></label>`};
+function buildStatic(){
+$('#topExp').innerHTML=ic('dl',16)+'<span>دریافت فایل چاپ</span>';
+$('#undoB').innerHTML=ic('undo',16);$('#redoB').innerHTML=ic('redo',16);
+$('#pane-meta').innerHTML=`<div class="row2">${F.t('نام مدرسه','meta.school')}${F.t('عنوان آزمون','meta.title',{ph:'مثلاً آزمون پایان‌ترم'})}</div>
+<div class="row2">${F.t('نام درس','meta.subject')}${F.t('پایه','meta.grade')}</div>
+<div class="row2">${F.t('نام دبیر','meta.teacher')}${F.t('کلاس (اختیاری)','meta.cls')}</div>
+<div class="row2"><label class="f"><span>تاریخ آزمون</span><div style="display:flex;gap:6px"><input data-k="meta.date" type="text" style="flex:1;min-width:0"><button class="btn sm" data-act="today" type="button">امروز</button></div></label>${F.t('مدت آزمون (دقیقه)','meta.time')}</div>
+<div class="row2">${F.t('نوبت','meta.term',{ph:'نوبت اول / میان‌ترم'})}${F.t('سال تحصیلی','meta.year')}</div>
+<div class="row2">${F.t('بارم کل (خالی = جمع خودکار)','meta.total')}${F.t('برچسب نسخه','meta.version',{ph:'مثلاً A'})}</div>
+${F.t('عبارت بالای برگه','meta.invocation')}
+${F.a('توضیحات برای دانش‌آموز','meta.instructions',3,'مثلاً: استفاده از ماشین‌حساب مجاز نیست.')}
+<div class="row2">${F.t('پیام پایان برگه','meta.goodLuck')}${F.t('متن پاورقی','meta.footer')}</div>
+<div class="f"><span>آرم یا لوگوی مدرسه</span><div class="logoRow"><img id="logoPrev" alt="" hidden><label class="btn sm">انتخاب تصویر<input type="file" id="logoFile" accept="image/*" hidden></label><button class="btn sm" data-act="logodel" type="button">حذف</button></div></div>`;
+$('#addgrid').innerHTML=Object.entries(TYPES).map(([k,[n,g]])=>`<button data-act="add" data-type="${k}"><i>${g}</i>${n}</button>`).join('');
+$('#pane-style').innerHTML=`<h3>قالب سربرگ</h3><div class="seg"><button data-set="style.template=classic">کلاسیک</button><button data-set="style.template=modern">مدرن</button><button data-set="style.template=minimal">ساده</button><button data-set="style.template=grid">جدولی</button></div>
+<div class="row2">${F.s('زبان برگه','style.lang',[['fa','فارسی (راست‌به‌چپ)'],['en','English (LTR)']])}${F.s('فونت','style.font',FONTS)}</div>
+${F.r('اندازهٔ قلم','style.fs',9,15,.5,'pt')}${F.r('فاصلهٔ خطوط','style.lh',1.3,2.3,.1)}
+<div class="row2">${F.s('اندازهٔ کاغذ','style.paper',[['A4','A4'],['A5','A5'],['Letter','Letter']])}${F.s('حاشیهٔ کادر','style.border',[['single','تک‌خطی'],['double','دوخطی'],['round','گوشه‌گرد'],['thick','ضخیم'],['none','بدون کادر']])}</div>
+${F.c('کاغذ افقی','style.land')}${F.r('حاشیهٔ صفحه','style.mg',5,25,1,'mm')}${F.r('فاصلهٔ بین سؤال‌ها','style.qg',1,10,.5,'mm')}
+<div class="row2">${F.s('ستون‌های سؤال','style.cols',[[1,'یک ستون'],[2,'دو ستون']],1)}${F.s('شماره‌گذاری','style.numMode',[['cont','پیوسته'],['sec','از ابتدای هر بخش']])}</div>
+<div class="row2">${F.s('برچسب گزینه‌ها','style.optLabels',[['abjd','الف ب ج د'],['num','۱ ۲ ۳ ۴'],['abcd','A B C D']])}${F.s('جای لوگو','style.logoSide',[['end','سمت چپ'],['start','سمت راست']])}</div>
+<div class="row2">${F.c('نمایش بارم هر سؤال','style.showScores')}${F.c('جمع بارم هر بخش','style.secTotals')}${F.c('کادر نام و نام خانوادگی','style.stuName')}${F.c('شماره دانش‌آموزی','style.stuId')}${F.c('خانهٔ کلاس','style.stuClass')}${F.c('کادر نمره و امضا','style.scoreBox')}${F.c('شماره صفحه','style.pageNum')}${F.c('پیام پایان برگه','style.goodLuck')}${F.c('ارقام فارسی','style.digits')}${F.c('واترمارک','style.wmOn')}</div>
+<div class="row2">${F.t('متن واترمارک','style.wm')}<label class="f"><span>رنگ تأکیدی</span><input type="color" data-k="style.ac"></label></div>
+<h3 style="margin-top:8px">نسخهٔ معلم</h3>${F.c('نمایش پاسخ صحیح روی برگه (علامت‌گذاری)','style.showKey')}${F.c('افزودن صفحهٔ پاسخنامه در انتها','style.keySheet')}<p class="note">این دو گزینه فقط در پیش‌نمایش اعمال می‌شود. فایل «دانش‌آموز» همیشه بدون پاسخ ساخته می‌شود.</p>`;
+$('#pane-out').innerHTML=`<div class="card"><h3>فایل چاپ</h3><p class="note">چاپ مستقیم از داخل این صفحه ممکن نیست. فایل را دانلود کنید، در مرورگر باز کنید و Ctrl+P (در مک Cmd+P) بزنید. برای ساخت PDF، مقصد چاپ را «Save as PDF» بگذارید و «Background graphics» را روشن کنید.</p><div class="btns"><button class="btn pri" data-act="exp" data-mode="student">دانش‌آموز (بدون پاسخ)</button><button class="btn" data-act="exp" data-mode="teacher">معلم (با پاسخ و پاسخنامه)</button></div></div>
+<div class="card"><h3>نسخه‌های A / B / C / D</h3><p class="note">سؤال‌ها در هر بخش و گزینه‌ها جابه‌جا می‌شوند. نسخهٔ A همین ترتیب فعلی است. فایل معلم هر نسخه، پاسخنامهٔ همان نسخه را دارد.</p>
+<div class="row2"><label class="f"><span>تعداد نسخه</span><select data-u="ver.n" data-n="1"><option value="2">۲ نسخه</option><option value="3">۳ نسخه</option><option value="4">۴ نسخه</option></select></label><div><label class="chk"><input type="checkbox" data-u="ver.qs"><span>جابه‌جایی سؤال‌ها</span></label><label class="chk"><input type="checkbox" data-u="ver.opts"><span>جابه‌جایی گزینه‌ها</span></label></div></div>
+<div class="btns"><button class="btn" data-act="verexp" data-mode="student">فایل دانش‌آموز</button><button class="btn" data-act="verexp" data-mode="teacher">فایل معلم</button><button class="btn" data-act="shuffle">درهم‌سازی همین آزمون</button></div></div>
+<div class="card"><h3>ذخیره در مرورگر</h3><div style="display:flex;gap:6px;margin-bottom:8px"><input type="text" id="saveName" placeholder="نام آزمون" style="flex:1"><button class="btn sm" data-act="savelocal">ذخیره</button></div><div id="savedList"></div><p class="note" style="margin-top:8px">ذخیره‌ها فقط در همین مرورگر می‌مانند. برای انتقال به دستگاه دیگر از پشتیبان استفاده کنید.</p></div>
+<div class="card"><h3>پشتیبان</h3><div class="btns"><button class="btn" data-act="json">دانلود پشتیبان (JSON)</button><label class="btn">بارگذاری پشتیبان<input type="file" id="jsonFile" accept=".json,application/json" hidden></label></div></div>
+<div class="card"><h3>شروع دوباره</h3><div class="btns"><button class="btn" data-act="blank">آزمون خالی</button><button class="btn" data-act="sample">نمونهٔ آماده</button></div></div>`}
+function syncForm(){$$('[data-k]').forEach(el=>{const v=getP(state,el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v});
+$$('[data-u]').forEach(el=>{const v=getP(ui,el.dataset.u);if(el.type==='checkbox')el.checked=!!v;else el.value=v});
+$$('[data-rv]').forEach(el=>{el.textContent=getP(state,el.dataset.rv)+(el.dataset.u?' '+el.dataset.u:'')});
+$$('[data-set]').forEach(b=>{const[k,v]=b.dataset.set.split('=');b.classList.toggle('on',String(getP(state,k))===v)});
+const lg=$('#logoPrev');if(state.meta.logo){lg.src=state.meta.logo;lg.hidden=false}else{lg.hidden=true;lg.removeAttribute('src')}
+$('#saveName').value=ui.saveName}
+/* ---------- question list ---------- */
+function summ(q){const t=q.type==='section'||q.type==='passage'?(q.title||q.text):q.text;return String(t||'').replace(/\s+/g,' ').slice(0,80)||'(بدون متن)'}
+function qForm(q){const id=q.id;const d=(f,x='')=>`data-q="${id}" data-f="${f}" ${x}`;
+const lab=(l,h)=>`<label class="f"><span>${l}</span>${h}</label>`;
+const inp=(f,l,type='text',x='')=>lab(l,`<input type="${type}" ${d(f,x)} value="${esc(q[f]==null?'':q[f])}">`);
+const ta=(f,l,r=3,ph='')=>lab(l,`<textarea ${d(f)} rows="${r}" placeholder="${ph}">${esc(q[f]||'')}</textarea>`);
+const hint='<div class="hint">**درشت** ، x^2^ بالانویس ، H~2~O پایین‌نویس ، ___ برای جای خالی</div>';
+const sel=(f,l,o,n)=>lab(l,`<select ${d(f,n?'data-n="1"':'')}>${o.map(([v,t])=>`<option value="${v}" ${String(q[f])===String(v)?'selected':''}>${t}</option>`).join('')}</select>`);
+const scoreF=isScored(q.type)?'':'';
+const spaceF=`<div class="row2">${inp('space','فضای پاسخ (میلی‌متر)','number','data-n="1" min="0"')}${sel('spStyle','نوع فضای پاسخ',[['lines','خط‌دار'],['grid','شطرنجی'],['dots','نقطه‌ای'],['blank','سفید']])}</div>`;
+let h='';
+switch(q.type){
+case'section':h=inp('title','عنوان بخش')+inp('desc','توضیح کوتاه (اختیاری)');break;
+case'passage':h=inp('title','عنوان متن')+ta('text','متن (پاراگراف‌ها را با یک خط خالی جدا کنید)',7);break;
+case'mcq':h=ta('text','متن سؤال',2)+hint+`<div class="f"><span>گزینه‌ها (دایرهٔ کنار گزینهٔ صحیح را انتخاب کنید)</span>${q.opts.map((o,i)=>`<div class="orow"><input type="radio" name="ans-${id}" data-q="${id}" data-ans="${i}" ${q.ans===i?'checked':''} aria-label="گزینهٔ صحیح"><input type="text" data-q="${id}" data-oi="${i}" value="${esc(o)}" placeholder="گزینهٔ ${i+1}"><button class="ib" data-act="delopt" data-i="${i}" aria-label="حذف گزینه" ${q.opts.length<=2?'disabled':''}>${ic('x',14)}</button></div>`).join('')}${q.opts.length<6?`<button class="btn sm" data-act="addopt" style="align-self:flex-start">${ic('plus',14)} گزینه</button>`:''}</div>`+sel('optCols','چیدمان گزینه‌ها',[[1,'زیر هم'],[2,'دو ستون'],[3,'سه ستون'],[4,'یک ردیف (چهار ستون)']],1);break;
+case'tf':h=ta('text','متن گزاره',2)+hint+lab('پاسخ صحیح',`<select ${d('ans')}><option value="true" ${q.ans?'selected':''}>درست</option><option value="false" ${q.ans?'':'selected'}>نادرست</option></select>`);break;
+case'blank':h=ta('text','متن سؤال (به‌جای جای خالی ___ بنویسید)',2)+hint+ta('answer','پاسخ جای خالی‌ها (هر کدام در یک خط)',2);break;
+case'short':h=ta('text','متن سؤال',2)+hint+`<div class="row2">${inp('lines','تعداد خط پاسخ','number','data-n="1" min="0"')}<div></div></div>`+ta('answer','پاسخ صحیح (برای نسخهٔ معلم)',2);break;
+case'essay':h=ta('text','متن سؤال',3)+hint+spaceF+ta('answer','پاسخ نمونه (برای نسخهٔ معلم)',3);break;
+case'image':h=ta('text','متن سؤال',2)+hint+`<div class="f"><span>تصویر</span>${q.img?`<img class="thumb" src="${q.img}" alt="">`:''}<div class="btns"><label class="btn sm">${q.img?'تعویض تصویر':'انتخاب تصویر'}<input type="file" class="qimgfile" accept="image/*" hidden></label>${q.img?'<button class="btn sm" data-act="imgdel">حذف تصویر</button>':''}</div></div>`+inp('imgW','عرض تصویر (درصد)','number','data-n="1" min="10" max="100"')+spaceF+ta('answer','پاسخ نمونه',2);break;
+case'match':h=ta('text','متن سؤال',2)+`<div class="f"><span>جفت‌های صحیح (ستون الف ↔ ستون ب؛ ستون ب خودکار جابه‌جا نمایش داده می‌شود)</span>${q.pairs.map((p,i)=>`<div class="orow"><input type="text" data-q="${id}" data-pi="${i}" data-side="a" value="${esc(p.a)}" placeholder="الف ${i+1}"><input type="text" data-q="${id}" data-pi="${i}" data-side="b" value="${esc(p.b)}" placeholder="ب ${i+1}"><button class="ib" data-act="delpair" data-i="${i}" aria-label="حذف جفت" ${q.pairs.length<=2?'disabled':''}>${ic('x',14)}</button></div>`).join('')}<button class="btn sm" data-act="addpair" style="align-self:flex-start">${ic('plus',14)} جفت</button></div>`+`<div class="f"><span>گزینه‌های اضافی ستون ب (اختیاری)</span>${(q.extra||[]).map((x,i)=>`<div class="orow"><input type="text" data-q="${id}" data-xi="${i}" value="${esc(x)}"><button class="ib" data-act="delextra" data-i="${i}" aria-label="حذف">${ic('x',14)}</button></div>`).join('')}<button class="btn sm" data-act="addextra" style="align-self:flex-start">${ic('plus',14)} گزینهٔ اضافی</button></div>`;break}
+return h}
+function renderQList(){const nums=numbers();const qs=state.questions;
+$('#qlist').innerHTML=qs.map((q,i)=>{const open=ui.open.has(q.id),T=TYPES[q.type];
+return `<div class="qc ${q.type==='section'?'sec':''}" data-id="${q.id}"><div class="qh" data-act="toggle"><span class="hd" draggable="true" title="بکشید و جابه‌جا کنید">${ic('drag',16)}</span><span class="nb">${nums[q.id]?nums[q.id].toLocaleString('fa-IR'):T[1]}</span><span class="tp">${T[0]}</span><span class="sm">${esc(summ(q))}</span>${isScored(q.type)?`<input class="sc" type="number" step=".25" min="0" data-q="${q.id}" data-f="score" data-n="1" value="${num(q.score)}" title="بارم" aria-label="بارم">`:''}<span class="acts"><button class="ib" data-act="up" aria-label="بالا" ${i===0?'disabled':''}>${ic('up',16)}</button><button class="ib" data-act="down" aria-label="پایین" ${i===qs.length-1?'disabled':''}>${ic('down',16)}</button><button class="ib" data-act="dup" aria-label="تکثیر">${ic('copy',16)}</button><button class="ib" data-act="del" aria-label="حذف">${ic('trash',16)}</button></span></div>${open?`<div class="qb2">${qForm(q)}</div>`:''}</div>`}).join('')||'<p class="note">هنوز سؤالی اضافه نشده است. از دکمه‌های بالا نوع سؤال را انتخاب کنید.</p>';updateSum()}
+function refreshAll(){syncForm();renderQList();renderPreview()}
+/* ---------- toast ---------- */
+let tT;function toast(msg,act,fn){const t=$('#toast');t.innerHTML='';const s=document.createElement('span');s.textContent=msg;t.append(s);if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{fn();t.classList.remove('on')};t.append(b)}t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),act?6000:2600)}
+function arm(btn,fn){if(btn.dataset.armed){clearTimeout(+btn.dataset.armed);delete btn.dataset.armed;btn.classList.remove('armed');btn.textContent=btn.dataset.o;fn();return}btn.dataset.o=btn.textContent;btn.textContent='مطمئنید؟ دوباره بزنید';btn.classList.add('armed');btn.dataset.armed=setTimeout(()=>{delete btn.dataset.armed;btn.classList.remove('armed');btn.textContent=btn.dataset.o},3000)}
+/* ---------- images ---------- */
+function loadImg(file,mw,mh){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onload=()=>{const r=Math.min(1,mw/im.width,mh/im.height);const w=Math.max(1,Math.round(im.width*r)),h=Math.max(1,Math.round(im.height*r));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const png=/png|svg|gif|webp/.test(file.type);if(!png){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);res(c.toDataURL(png?'image/png':'image/jpeg',.85))};im.onerror=rej;im.src=fr.result};fr.readAsDataURL(file)})}
+/* ---------- shuffle / versions ---------- */
+const FIXED=/(همه|هیچ).{0,3}(موارد|گزینه|کدام)|all of the above|none of the above/i;
+function shuffleState(st,seed,o){const r=rng(seed);const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+if(o.opts)st.questions.forEach(q=>{if(q.type!=='mcq')return;const mv=[];q.opts.forEach((t,i)=>{if(!FIXED.test(t))mv.push(i)});const ord=sh(mv.slice());const res=q.opts.slice(),map={};mv.forEach((pos,k)=>{res[pos]=q.opts[ord[k]];map[ord[k]]=pos});q.opts.forEach((t,i)=>{if(map[i]==null)map[i]=i});q.ans=map[q.ans]!=null?map[q.ans]:q.ans;q.opts=res});
+if(o.qs){const out=[];let run=[];const flush=()=>{out.push(...sh(run));run=[]};st.questions.forEach(q=>{if(q.type==='section'||q.type==='passage'){flush();out.push(q)}else run.push(q)});flush();st.questions=out}}
+function variants(mode){const L='ABCD';const arr=[];for(let i=0;i<ui.ver.n;i++){const st=clone(state);st.meta.version=L[i];if(i>0)shuffleState(st,1000+i*7919,ui.ver);prep(st,mode);arr.push(st)}return arr}
+function prep(st,mode){st.style.showKey=mode==='teacher';st.style.keySheet=mode==='teacher';return st}
+/* ---------- export ---------- */
+async function saveFile(name,data){let DL=null;try{DL=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
+if(DL){try{await DL.save({filename:name,data});toast('فایل آمادهٔ ذخیره شد');return}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='host_unavailable'){toast('این برنامه امکان ذخیرهٔ فایل ندارد؛ صفحه را در مرورگر باز کنید');return}}}
+try{const u=URL.createObjectURL(new Blob([data],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('دانلود شروع شد')}catch(e){toast('ذخیرهٔ فایل در این نمایش ممکن نشد')}}
+const slug=s=>(String(s||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-')||'exam-paper').slice(0,60);
+function docHTML(sts){const S=sts[0].style;const pages=sts.flatMap(st=>buildPages(st)).map(p=>p.outerHTML).join('\n');
+const size=S.paper==='Letter'?'letter':S.paper;const fam=$('link[href*="fonts.googleapis"]').href;const fa=S.lang==='fa';
+return `<!doctype html><html lang="${fa?'fa':'en'}" dir="${fa?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(sts[0].meta.title||'exam')}</title><link rel="stylesheet" href="${fam}"><style>${$('#paperCss').textContent}
+@page{size:${size} ${S.land?'landscape':'portrait'};margin:0}
+html,body{margin:0}body{background:#d6dae1;font-family:Vazirmatn,Tahoma,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#18202c;color:#fff;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.bar button{background:#c4352a;color:#fff;border:0;border-radius:8px;padding:7px 18px;font:inherit;font-weight:700;cursor:pointer}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 8px}
+.page{box-shadow:0 2px 14px rgba(0,0,0,.25)}
+@media print{.bar{display:none}body{background:#fff}.sheets{display:block;padding:0}.page{box-shadow:none;margin:0;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}}
+</style></head><body><div class="bar"><button id="pb" type="button">${fa?'چاپ':'Print'}</button><span>${fa?'برای ذخیرهٔ PDF مقصد چاپ را Save as PDF بگذارید و Background graphics را روشن کنید.':'To save as PDF choose “Save as PDF” as destination and enable Background graphics.'}</span></div><div class="sheets">${pages}</div><script>document.getElementById('pb').onclick=function(){window.print()}<\/script></body></html>`}
+function exportDoc(sts,fname){saveFile(fname,docHTML(sts))}
+/* ---------- saved list ---------- */
+function getList(){try{return JSON.parse(store.get('ef:list')||'[]')}catch(e){return[]}}
+function renderSaved(){const l=getList();$('#savedList').innerHTML=l.length?l.map(x=>`<div class="saved" data-sid="${x.id}"><span>${esc(x.name)}</span><small>${new Date(x.t).toLocaleDateString('fa-IR')}</small><button class="btn sm" data-act="loadsaved">باز کردن</button><button class="ib" data-act="delsaved" aria-label="حذف">${ic('trash',15)}</button></div>`).join(''):'<p class="note" style="margin:0">هنوز چیزی ذخیره نشده است.</p>'}
+/* ---------- events ---------- */
+function qOf(el){const c=el.closest('.qc');return c&&state.questions.find(q=>q.id===c.dataset.id)}
+function move(i,j){const a=state.questions;if(j<0||j>=a.length)return;const[x]=a.splice(i,1);a.splice(j,0,x)}
+document.addEventListener('click',async e=>{
+const sb=e.target.closest('[data-set]');if(sb){const[k,v]=sb.dataset.set.split('=');setP(state,k,v);syncForm();commit();return}
+const tb=e.target.closest('[data-tab]');if(tb){$$('[data-tab]').forEach(b=>b.classList.toggle('on',b===tb));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+tb.dataset.tab));return}
+const vb=e.target.closest('button[data-view]');if(vb){$('#app').dataset.view=vb.dataset.view;if(vb.dataset.view==='preview')setTimeout(()=>ui.fit&&fit(),30);return}
+const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+if(act==='toggle'){if(e.target.closest('input,select,textarea,.hd'))return;const c=b.closest('.qc'),id=c.dataset.id;ui.open.has(id)?ui.open.delete(id):ui.open.add(id);renderQList();return}
+const q=qOf(b),i=q?state.questions.indexOf(q):-1;
+switch(act){
+case'undo':goHist(-1);break;case'redo':goHist(1);break;
+case'zin':ui.fit=false;setZoom(ui.zoom+.1);break;case'zout':ui.fit=false;setZoom(ui.zoom-.1);break;case'fit':fit();break;
+case'today':state.meta.date=todayStr();syncForm();commit();break;
+case'logodel':state.meta.logo='';syncForm();commitNow();break;
+case'add':{const nq=newQ(b.dataset.type);state.questions.push(nq);ui.open.add(nq.id);renderQList();commitNow();const el=$(`[data-id="${nq.id}"]`);el&&el.scrollIntoView({block:'nearest'});break}
+case'up':move(i,i-1);renderQList();commitNow();break;
+case'down':move(i,i+1);renderQList();commitNow();break;
+case'dup':{const c=clone(q);c.id=uid();state.questions.splice(i+1,0,c);ui.open.add(c.id);renderQList();commitNow();break}
+case'del':{const bak=clone(q);state.questions.splice(i,1);renderQList();commitNow();toast('سؤال حذف شد','بازگردانی',()=>{state.questions.splice(Math.min(i,state.questions.length),0,bak);renderQList();commitNow()});break}
+case'addopt':q.opts.push('');renderQList();commit();break;
+case'delopt':{const k=+b.dataset.i;q.opts.splice(k,1);if(q.ans===k)q.ans=0;else if(q.ans>k)q.ans--;renderQList();commit();break}
+case'addpair':q.pairs.push({a:'',b:''});renderQList();commit();break;
+case'delpair':q.pairs.splice(+b.dataset.i,1);renderQList();commit();break;
+case'addextra':(q.extra=q.extra||[]).push('');renderQList();commit();break;
+case'delextra':q.extra.splice(+b.dataset.i,1);renderQList();commit();break;
+case'imgdel':q.img='';renderQList();commitNow();break;
+case'exp':{const st=prep(clone(state),b.dataset.mode);exportDoc([st],slug(state.meta.title)+(b.dataset.mode==='teacher'?'-teacher':'')+'.html');break}
+case'verexp':{exportDoc(variants(b.dataset.mode),slug(state.meta.title)+'-versions'+(b.dataset.mode==='teacher'?'-teacher':'')+'.html');break}
+case'shuffle':arm(b,()=>{shuffleState(state,Date.now()&0xffffff,ui.ver);renderQList();commitNow();toast('ترتیب سؤال‌ها و گزینه‌ها تغییر کرد','بازگردانی',()=>goHist(-1))});break;
+case'json':saveFile(slug(state.meta.title)+'.json',JSON.stringify(state,null,1));break;
+case'blank':arm(b,()=>{const d=defaults();state=d;ui.open.clear();refreshAll();commitNow();toast('آزمون خالی ساخته شد')});break;
+case'sample':arm(b,()=>{state=sample();ui.open.clear();refreshAll();commitNow()});break;
+case'savelocal':{const name=($('#saveName').value||state.meta.title||'آزمون بدون نام').trim();const l=getList();l.unshift({id:uid(),name,t:Date.now(),data:JSON.stringify(state)});if(store.set('ef:list',JSON.stringify(l.slice(0,30)))){renderSaved();toast('ذخیره شد')}else toast('حافظهٔ مرورگر پر است؛ از پشتیبان JSON استفاده کنید');break}
+case'loadsaved':{const id=b.closest('.saved').dataset.sid;const it=getList().find(x=>x.id===id);if(it)arm(b,()=>{try{state=migrate(JSON.parse(it.data));ui.open.clear();refreshAll();commitNow();toast('آزمون باز شد')}catch(er){toast('فایل ذخیره خراب است')}});break}
+case'delsaved':{const id=b.closest('.saved').dataset.sid;store.set('ef:list',JSON.stringify(getList().filter(x=>x.id!==id)));renderSaved();break}
+}});
+function onField(e){const el=e.target;
+if(el.dataset.u){let v=el.type==='checkbox'?el.checked:(el.dataset.n?parseFloat(el.value):el.value);setP(ui,el.dataset.u,v);return}
+if(el.dataset.k){const k=el.dataset.k;let v;if(el.type==='checkbox')v=el.checked;else if(el.type==='range'||el.dataset.n)v=el.value===''?0:parseFloat(el.value);else v=el.value;setP(state,k,v);
+if(k==='style.lang'){const en=v==='en';state.style.font=en?'Source Serif 4':'Vazirmatn';state.style.optLabels=en?'abcd':'abjd';state.style.digits=!en;state.meta.invocation=en?'':'به نام خدا';state.meta.goodLuck=en?'Good luck':'موفق باشید';syncForm()}
+const rv=$(`[data-rv="${k}"]`);if(rv)rv.textContent=v+(rv.dataset.u?' '+rv.dataset.u:'');
+if(k==='style.paper'||k==='style.land')ui.fit=true;
+commit();return}
+const id=el.dataset.q;if(!id)return;const q=state.questions.find(x=>x.id===id);if(!q)return;
+if(el.dataset.ans!=null){q.ans=+el.dataset.ans}
+else if(el.dataset.f){let v=el.value;const f=el.dataset.f;if(el.dataset.n)v=v===''?0:parseFloat(v);if(f==='ans'&&q.type==='tf')v=v==='true';q[f]=v;if(f==='score')updateSum()}
+else if(el.dataset.oi!=null)q.opts[+el.dataset.oi]=el.value;
+else if(el.dataset.pi!=null)q.pairs[+el.dataset.pi][el.dataset.side]=el.value;
+else if(el.dataset.xi!=null)q.extra[+el.dataset.xi]=el.value;
+const sm=$(`[data-id="${id}"] .sm`);if(sm)sm.textContent=summ(q);commit()}
+document.addEventListener('input',onField);
+document.addEventListener('change',async e=>{const el=e.target;
+if(el.id==='logoFile'&&el.files[0]){try{state.meta.logo=await loadImg(el.files[0],360,360);syncForm();commitNow()}catch(er){toast('خواندن تصویر ممکن نشد')}el.value=''}
+else if(el.classList&&el.classList.contains('qimgfile')&&el.files[0]){const q=qOf(el);try{q.img=await loadImg(el.files[0],1100,1100);renderQList();commitNow()}catch(er){toast('خواندن تصویر ممکن نشد')}}
+else if(el.id==='jsonFile'&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{state=migrate(JSON.parse(fr.result));ui.open.clear();refreshAll();commitNow();toast('پشتیبان بارگذاری شد')}catch(er){toast('این فایل پشتیبان معتبر نیست')}};fr.readAsText(el.files[0]);el.value=''}
+else if(el.id==='saveName')ui.saveName=el.value});
+document.addEventListener('input',e=>{if(e.target.id==='saveName')ui.saveName=e.target.value});
+/* drag reorder */
+document.addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.closest('.hd');if(!h)return;const c=h.closest('.qc');ui.drag=c.dataset.id;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',ui.drag)}catch(er){}});
+document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.qc');if(!c||!ui.drag)return;e.preventDefault();$$('.dov').forEach(x=>x.classList.remove('dov'));c.classList.add('dov')});
+document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.qc');if(!c||!ui.drag)return;e.preventDefault();const a=state.questions;const from=a.findIndex(q=>q.id===ui.drag),to=a.findIndex(q=>q.id===c.dataset.id);ui.drag=null;if(from<0||to<0||from===to)return;move(from,to);renderQList();commitNow()});
+document.addEventListener('dragend',()=>{ui.drag=null;$$('.dov').forEach(x=>x.classList.remove('dov'))});
+window.addEventListener('resize',()=>{if(ui.fit)fit()});
+/* ---------- boot ---------- */
+buildStatic();
+syncForm();renderQList();renderSaved();
+snap();renderPreview();
+if(document.fonts){document.fonts.ready.then(()=>renderPreview());document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{clearTimeout(sT);sT=setTimeout(renderPreview,120)})}
+})();
+</script>
+</body></html>
